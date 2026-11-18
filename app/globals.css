@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand-50: #effcf9;
+  --color-brand-100: #c9f7ec;
+  --color-brand-200: #94eedb;
+  --color-brand-300: #57ddc6;
+  --color-brand-400: #26c3ad;
+  --color-brand-500: #0ea694;
+  --color-brand-600: #098578;
+  --color-brand-700: #0c6a61;
+  --color-brand-800: #0f554f;
+  --color-brand-900: #114742;
+  --color-brand-950: #03292a;
+
+  --color-ink: #0b1b2b;
+
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 1px 3px rgb(15 23 42 / 0.06);
+  --shadow-pop: 0 10px 30px -10px rgb(15 23 42 / 0.25), 0 4px 10px -4px rgb(15 23 42 / 0.08);
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-scale-in: scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-slate-50 text-ink; font-feature-settings: "cv11", "ss01"; }
+  ::selection { @apply bg-brand-200 text-brand-950; }
+}
+
+@utility card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card; }
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-10 text-sm font-medium
+         transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none
+         focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/20 whitespace-nowrap cursor-pointer;
+}
+@utility btn-primary { @apply btn bg-brand-600 text-white shadow-sm shadow-brand-900/10 hover:bg-brand-700; }
+@utility btn-secondary { @apply btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300; }
+@utility btn-ghost { @apply btn text-slate-600 hover:bg-slate-100 hover:text-slate-900; }
+@utility btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+@utility btn-sm { @apply h-8 px-3 text-xs rounded-lg; }
+
+@utility input {
+  @apply w-full h-10 rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-ink
+         placeholder:text-slate-400 transition
+         focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10;
+  &:is(textarea) { @apply h-auto py-2.5 min-h-[84px] resize-y; }
+  &:is(select) {
+    @apply pr-8 appearance-none bg-no-repeat bg-[length:16px];
+    background-position: right 0.75rem center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+@utility label { @apply block text-[13px] font-medium text-slate-700 mb-1.5; }
+
+@utility table-head { @apply text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500 px-5 py-3 bg-slate-50/70; }
+@utility table-cell { @apply px-5 py-3.5 text-sm text-slate-700 border-t border-slate-100; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-area { box-shadow: none !important; border: none !important; }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  75% { transform: rotate(14deg); }
+}
+
+/* Printing an invoice from inside a modal: show only the invoice */
+@media print {
+  body:has([role="dialog"]) * { visibility: hidden; }
+  body:has([role="dialog"]) [role="dialog"] .print-area,
+  body:has([role="dialog"]) [role="dialog"] .print-area * { visibility: visible; }
+  body:has([role="dialog"]) [role="dialog"] .print-area { position: fixed; inset: 0; padding: 32px; }
+}
